@@ -25,7 +25,7 @@ button.dr-git{width:100%;min-height:68px;text-align:left}.dr-git>.fa-chevron-rig
 .dr-olcu>b{display:block;font-size:21px;letter-spacing:-.02em;margin-top:8px;white-space:nowrap}.dr-olcu small{font-size:13.5px;font-weight:500;color:var(--slate);letter-spacing:0}
 
 /* Çevrimdışı şeridi */
-.dr-cev{position:absolute;left:0;right:0;height:32px;padding:0 16px 6px;background:var(--m-koyu);color:#fff;display:flex;align-items:center;gap:9px;font-size:13.5px;z-index:39;white-space:nowrap}
+.dr-cev{position:absolute;left:0;right:0;height:32px;padding:0 20px 6px;background:var(--m-koyu);color:#fff;display:flex;align-items:center;gap:9px;font-size:13.5px;z-index:39;white-space:nowrap}
 .dr-cev span{margin-left:auto}.dr-cev.ustsuz{height:76px;padding-top:44px;z-index:59}
 .df-ekran.dr-cevrimdisi>.aa-ust{background:var(--m-koyu);color:#fff;box-shadow:none}
 .df-ekran.dr-cevrimdisi>.aa-ust .wm{color:#fff}
@@ -44,7 +44,7 @@ button.dr-git{width:100%;min-height:68px;text-align:left}.dr-git>.fa-chevron-rig
 .dr-k.r{border-radius:var(--r-kart)}.dr-k.o{border-radius:50%}.dr-k.w{background:rgba(255,255,255,.55)}
 .dr-isk .yz{flex:1;min-width:0;display:grid;gap:9px}
 .dr-sira{display:flex;gap:8px;overflow:hidden}.dr-sira .dr-k{border-radius:var(--r-buton)}
-.dr-hero{height:512px;padding:28px 16px 20px;background:#E1DFDB;border-radius:0 0 24px 24px;display:flex;flex-direction:column}
+.dr-hero{height:512px;padding:28px 20px 20px;background:#E1DFDB;border-radius:0 0 24px 24px;display:flex;flex-direction:column}
 .dr-hero .hl{flex:1;display:flex;align-items:center;justify-content:center;gap:16px}
 .dr-halka{width:184px;height:184px;border-radius:50%;border:13px solid rgba(255,255,255,.55);flex:0 0 auto}
 .dr-hero .hl .dr-k{flex:0 1 auto;min-width:0}
@@ -62,7 +62,7 @@ button.dr-git{width:100%;min-height:68px;text-align:left}.dr-git>.fa-chevron-rig
 .dr-kapak{height:300px;background:#E1DFDB}
 .aa .dr-kagit{position:relative;margin-top:-24px;background:#fff;border-radius:24px 24px 0 0;padding-top:24px}
 .df-ekran.aa>.aa-kay>.dr-isk>.aa-ic:first-child{padding-top:20px}
-.dr-ustcip{padding:16px 16px 14px;border-bottom:1px solid var(--line)}
+.dr-ustcip{padding:16px 20px 14px;border-bottom:1px solid var(--line)}
 .e-iskeletler .dr-isk>.aa-ic:first-child{padding-top:20px}
 .dr-belir{animation:drBelir .25s var(--ease)}@keyframes drBelir{from{opacity:0}}
 [data-don],.dr-cek .don{animation:drDon .8s linear infinite}@keyframes drDon{to{transform:rotate(360deg)}}

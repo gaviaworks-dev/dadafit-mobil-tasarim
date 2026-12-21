@@ -16,7 +16,7 @@
 
 /* Üst bar: iç sayfada marka rengi (Diyet ve Gastro'daki gibi), fotoğraflı sayfada saydam */
 .df-ekran .aa-ust.df-dolu{background:var(--m-koyu);color:#fff}
-.df-ekran.tur-alt>.aa-kay,.df-ekran.df-hal>.aa-kay{top:98px}
+.df-ekran.tur-alt>.aa-kay,.df-ekran.df-hal>.aa-kay{top:112px}
 .df-ekran.tur-alt>.aa-kay>.aa-ic{padding-top:20px}
 .df-ekran.tur-alt>.aa-kay>.aa-ic>.aa-bas:first-child{margin-top:0}
 .df-ekran .aa-ust.df-saydam.kaydi{background:var(--m-koyu);color:#fff;box-shadow:none}
@@ -105,3 +105,4 @@ html.df-app,html.df-app body{height:100%;margin:0;overflow:hidden;background:#EF
 @media(prefers-reduced-motion:reduce){.df-ekran *::before,.df-ekran *::after{animation:none!important;transition:none!important}}
 .az-hareket .df-ekran,.az-hareket .df-ekran *,.az-hareket .df-ekran *::before,.az-hareket .df-ekran *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .df-ekran .df-figur{display:block;height:180px;aspect-ratio:9/20;margin:0 auto 8px;background-size:700% 300%;background-position:50% 50%;pointer-events:none}
+.df-girdi>span:first-child{font-weight:500;color:var(--slate)}.df-girdi .kutu{border-color:#E4E0DA}

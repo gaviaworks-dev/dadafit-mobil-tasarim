@@ -100,7 +100,7 @@ function cekYenile(e){const kay=e.querySelector('.aa-kay');if(!kay)return;let x0
 /* ═════════ Hata sayfaları ═════════
    Galeride ve dizinde ayırt edici ad, üst çubukta kısa ad görünür. */
 const adli=(ad,o)=>({ad,ic:sahne(o)});
-DF.ekran('bulunamadi',{ad:'Sayfa bulunamadı (404)',grup:G,sira:1,ciz:()=>adli('Sayfa',{ik:'fa-magnifying-glass',kod:404,bas:'Bu sayfa burada değil',metin:'Bağlantı eskimiş olabilir. <b>Bugün’e dönüp</b> oradan devam edebilirsin.',dug:[btn('kok:bugun','Bugün’e dön','ana','fa-house')],
+DF.ekran('bulunamadi',{ad:'Sayfa bulunamadı (404)',grup:G,sira:1,ciz:()=>adli('Sayfa',{ik:'fa-magnifying-glass',bas:'Bu sayfa burada değil',metin:'Bağlantı eskimiş olabilir. <b>Bugün’e dönüp</b> oradan devam edebilirsin.',dug:[btn('kok:bugun','Bugün’e dön','ana','fa-house')],
   bolum:['Ya da buradan devam et',git('arama','fa-magnifying-glass','Ara','Hareket, program, salon ya da antrenör')+git('egzersizler','fa-person-running','Egzersizler','Kasına ve ekipmanına göre')+git('programlarim','fa-clipboard-list','Programlarım',PROGRAM)]})});
 DF.ekran('gecersiz-istek',{ad:'Geçersiz istek (400)',grup:G,sira:1.5,ciz:()=>adli('Hata',{ik:'fa-link-slash',kod:400,bas:'Bu istek tamamlanamadı',metin:'Bağlantı eksik ya da bozuk açılmış olabilir. <b>Geri dönüp</b> yeniden dene.',dug:[btn('geri','Geri dön','ana','fa-arrow-left'),EVE],
   bolum:['Kontrol edebileceklerin',bilgi('fa-link','Bağlantının tamamı','Kopyalamak yerine mesajdaki bağlantıya dokunarak aç.')+git('guncelle-istege-bagli','fa-circle-up','Uygulamanın sürümü','Eskiyse güncelle, sonra yeniden dene.')+git('destek-yeni','fa-headset','Bize yaz','Yine olursa ne açtığını anlat, bakalım.')]})});

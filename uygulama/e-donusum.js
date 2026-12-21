@@ -59,12 +59,12 @@ DF.ekran('donusum',{ad:'Dönüşüm',grup:'Dönüşüm ve ilerleme',sira:1,tur:'
   bos:{ik:'fa-ruler',bas:'Dönüşümün ilk ölçünle başlar',metin:'Kilonu ve yağ oranını gir, hedef hâlini gör.',dugme:['Ölçümünü ekle','olcum-ekle']},
   ciz(p,e){dBas(e,p);return `<div class="aa-hero dn-hero"><div class="foto" style="${bg(R.salonSb)}"></div><div class="dn-renk"></div><div class="dn-bas" data-dt></div>${d('daci','dn-aci',fa('fa-rotate'),'aria-label="Figürü döndür, şimdi önden"')}<div data-ds></div>
     <div class="dn-yol"><input type="range" min="0" max="100" data-dr aria-label="Başlangıçtan hedefe zamanda gez"><div data-dk></div></div><div class="dn-mod">${seg('dmod',[['uc','Yan yana'],['zaman','Zamanda gez'],['ust','Üst üste']],'uc')}</div></div><div class="aa-ic">
+    ${bas('Kendi fotoğrafınla')}${DF.fotoKart()}<div class="aa-liste"><div data-hf>${haftaKare()}</div></div>
     ${bas('Ölçülerin','git:olcum-ekle','Ölçüm ekle')}<div data-do></div>
     ${bas('Nasıl görünmek istiyorsun?')}<div class="aa-uc" data-dh></div><p class="aa-alt dn-not">${fa('fa-wand-magic-sparkles')} Hedef hâlini, seçtiğin amaca ve ölçülerine göre yapay zekâ önerir.</p>
     ${bas('Ne zaman ulaşırsın?')}${haftaSeg(e)}
     ${adim()}
-    ${bas('12 haftan kare kare')}<div class="aa-yatay" data-dq></div>
-    ${bas('Kendi fotoğrafınla')}<div class="aa-liste"><div data-hf>${haftaKare()}</div>${satir('git:donusum-foto',ik('fa-wand-magic-sparkles'),'Fotoğraflı dönüşüm','Bugünkü fotoğrafından hedef hâlini gör')}</div></div>`;},
+    ${bas('12 haftan kare kare')}<div class="aa-yatay" data-dq></div></div>`;},
   kur(e,p){e._m=/zaman|ust/.exec(p||'')?/zaman|ust/.exec(p)[0]:'uc';e._a='on';dHep(e);if(e._m==='zaman'){e._v=Math.round(dYuz(e)*.4);dCiz(e);}
     q(e,'[data-dr]').addEventListener('input',x=>{e._v=+x.target.value;if(Math.abs(e._v-dYuz(e))<3)e._v=dYuz(e);e._m='zaman';dCiz(e);});fBagla(e);},
   haller:[{ad:'Dönüşüm, kadın',p:'kadin'},{ad:'Dönüşüm, erkek',p:'erkek'},{ad:'Kadın, zamanda gez',p:'kadin-zaman'},{ad:'Kadın, üst üste',p:'kadin-ust'},{ad:'Erkek, üst üste',p:'erkek-ust'}],
@@ -85,6 +85,17 @@ DF.olay('model',m=>document.querySelectorAll('.e-donusum,.e-donusum-foto').forEa
 const FB='img/donusum-ben-bugun.webp?v=3', FO='img/donusum-ben.webp';
 const fBugunAl=()=>{const f=al('foto-bugun','');return f==='yok'?'':f||FB;};
 const fOneri=f=>f===FB?FO:'', fSon=f=>{const u=al('foto-ulas','');return u==='yok'?'':u||fOneri(f);};
+/* Fotoğraflı dönüşüme açılan kart: ana sayfada ve Dönüşüm'ün başında */
+DF.fotoKart=()=>{const f=fBugunAl(),h=fOneri(f),y=dYuz({_md:DF.model(),_kg:al('kilo-'+DF.model(),0),_h:AMAC[al('amac','dengeli')]?al('amac','dengeli'):'dengeli',_g:al('haftada',3)});
+  return d('git:donusum-foto','fd-kart',`<span class="y">${f?`<i style="${bg(f)}"></i>`:fa('fa-camera')}<b>Bugün</b></span><span class="y h">${h?`<i style="${bg(h)}"></i>`:fa('fa-wand-magic-sparkles')}<b>Önerilen hâlin</b></span><span class="alt"><span><b>Fotoğraflı dönüşüm</b><small>${f?`Hedefinin %${y}’${dEk(y)}`:'Fotoğrafını ekle, hedef hâlini gör'}</small></span>${fa('fa-arrow-right')}</span>`,'aria-label="Fotoğraflı dönüşümü aç"');};
+/* Ana sayfanın büyük kartı: önce, şimdi, hedef hâli ve kilo ilerlemesi bir arada. Üye fotoğraf eklemişse "Şimdi" onun fotoğrafıdır. */
+DF.donusumKart=()=>{const al2=al('foto-bugun',''),simdi=al2==='yok'?'':al2||FO,hedef=al2?'':FO,am=al('amac','dengeli'),e={_md:DF.model(),_kg:al('kilo-'+DF.model(),0),_h:AMAC[am]?am:'dengeli',_g:al('haftada',3)},k=dOl(e)[0],y=dYuz(e),t=dGun(AMAC[e._h].hf[e._g]*7);
+  const kare=(u,ad,kg,w)=>`<span class="kr ${w||''}">${u?`<i style="${bg(u)}"></i>`:fa('fa-camera')}<span class="et">${ad}</span><b>${sy(kg)} kg</b></span>`;
+  return `<div class="dk-kart">${d('git:donusum','dk-bas',`<span><h3>Dönüşümün</h3><small>12 haftada ${sy(Math.round((k[1]-k[2])*10)/10)} kg verdin</small></span>${fa('fa-chevron-right')}`,'aria-label="Dönüşümünü aç"')}
+    ${d('git:donusum-foto','dk-iki',kare(FB,'Önce',k[1])+kare(simdi,'Şimdi',k[2]),'aria-label="Önceki ve şimdiki fotoğrafın, fotoğraflı dönüşümü aç"')}
+    ${d('git:donusum-foto/oneri','dk-hedef',`<span class="kr hd">${hedef?`<i style="${bg(hedef)}"></i>`:fa('fa-wand-magic-sparkles')}</span><span class="yazi"><small>Hedef hâlin</small><b>${sy(k[3])} kg</b><small>Bu planla ${t}</small></span>${fa('fa-chevron-right')}`,'aria-label="Hedef hâlini gör"')}
+    <div class="dk-yol">${cubuk(y)}<div><span>Yolun %${y} tamam</span><b>${sy(Math.round((k[2]-k[3])*10)/10)} kg kaldı</b></div></div>
+    ${btn('git:donusum-foto/bos','Bugünkü fotoğrafını ekle','ana','fa-camera')}</div>`;};
 const fTel=f=>document.querySelectorAll('.e-donusum-foto').forEach(e=>{if(e._s)f(e);});
 const fUlasYay=u=>{koy('foto-ulas',u||'yok');fTel(e=>{e._uf=u;if(e._s==='ulastin')fCiz(e);});};
 const fYay=f=>{koy('foto-bugun',f===FB?'':f||'yok');fTel(e=>{e._f=f;e._hf=fOneri(f);e._uf=fSon(f);if(e._s!=='ciziliyor')fCiz(e);});};

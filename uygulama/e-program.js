@@ -43,6 +43,8 @@ P.push({slug:'50-yas-ustu',ad:'50 Yaş Üstü: Güç ve Denge',sv:'Başlangıç'
 Object.assign(EGZ,{'kalk-otur':['Sandalyeden Kalk Otur','Bacak'],'tek-ayak':['Tek Ayak Denge','Denge'],'duvar-sinavi':['Duvar Şınavı','Göğüs'],'topuk-parmak':['Topuk Parmak Ucu Yürüyüşü','Denge']});
 const PF={'4-hafta-ev-antrenmani':R.mat,'8-hafta-mobilite':R.esneme,'12-hafta-guc-temeli':R.plaka,'8-hafta-salon-kondisyon':R.halat,'8-hafta-guc-temeli':R.kurek,'evde-hiit-4-hafta':R.yerBacak,'yeni-baslayan-4-hafta':R.core,'mobilite-esneklik-4-hafta':R.yerde,'dusuk-tempo-kondisyon-8-hafta':R.yuruyus,'dik-durus-12-hafta':R.sirt,'yag-yakim-devresi-8-hafta':R.kettlebell,'kosuya-hazirlik-12-hafta':R.yol,'ileri-guc-hacim-12-hafta':R.halter,'50-yas-ustu':R.sahilSabah};
 /* arama ekranı bütün programları buradan alır */
+/* egzersiz ayrıntısındaki "İlgili programlar": içinde bu hareket geçen programlar, yoksa başlangıç programı */
+DF.programHareket=s=>{const l=P.filter(p=>(p.sab||[]).some(g=>(g[2]||[]).some(x=>x[0]===s)));return (l.length?l:P.filter(p=>!p.pro)).slice(0,3).map(p=>({s:p.slug,ad:p.ad,al:`${p.sv} · ${p.hafta} hafta · haftada ${p.gun.length} gün`,r:PF[p.slug]||R.plaka,pro:p.pro}));};
 DF.programAra=()=>P.map(p=>[p.slug,p.ad,`${p.sv} · ${p.hafta} hafta · ${p.dk} dk`,PF[p.slug]||R.plaka,[p.ad,p.sv,p.ortam,p.ek,p.amac,p.lead].join(' ')]);
 const TAKMA={'guc-temeli':'12-hafta-guc-temeli','ilk-10k':'kosuya-hazirlik-12-hafta','evde-4-hafta':'4-hafta-ev-antrenmani'};
 const prg=s=>P.find(p=>p.slug===(TAKMA[s]||s))||P[0], ANTR=p=>p.hafta*p.gun.length;

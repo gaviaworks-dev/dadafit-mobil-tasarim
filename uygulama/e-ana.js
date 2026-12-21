@@ -29,6 +29,7 @@ DF.ekran('bugun',{ad:'Bugün',grup:'Bugün',sira:1,tur:'sekme',koyu:1,iskelet:'a
     <div class="bg-siradaki" data-s>${slayt(0)}</div></div>
   <div class="an-ic">
     ${d('git:arama','an-ara',`${fa('fa-magnifying-glass')}<span>${B.ara}</span>`)}
+    ${DF.donusumKart()}
     ${hafta()}
     <div class="an-sayi">${SAYI().map(x=>d('git:'+x[5],'',`<span><b>${x[0]}</b><small>${tr(x[2])} / ${tr(x[3])} ${x[4]}</small></span>${cubuk(oran(x[2],x[3]))}`)).join('')}</div>
     <section>${bas('Bugünün')}
@@ -42,9 +43,6 @@ DF.ekran('bugun',{ad:'Bugün',grup:'Bugün',sira:1,tur:'sekme',koyu:1,iskelet:'a
       ${d('git:muzik','an-satir',`${ik('fa-music')}<span class="yazi"><b>Antrenman müziği</b><small>${DF.al('muzik',null)?'Kuvvet listesi · dakikada 128 vuruş':'Kendi müzik uygulamanı bağla'}</small></span>${fa('fa-chevron-right')}`)}</section>
     <section>${bas('Kas toparlanman','git:kas-toparlanma','Haritayı aç')}
       ${d('git:kas-toparlanma','an-kas',`<span class="g">${harita('on',yog)}${harita('arka',yog)}</span><span class="yazi"><b>Üst vücudun hazır</b><small>Göğüs %96, sırt %91</small><b>Bacakların dinlensin</b><small>Arka bacak %44, yarın akşam hazır</small></span>`)}</section>
-    <section>${bas('Dönüşümün','git:donusum','Aç')}
-      ${d('git:donusum','an-don',`<span class="yazi"><small>12 haftada</small><b class="b">Yolun %${n.y} tamam</b><span class="cb">${cubuk(n.y)}</span><small>${tr(n.k[1])} kg ile başladın, bugün ${tr(n.k[2])} kg, hedefin ${tr(n.k[3])} kg</small></span>`,`style="${bg(R.salonSb)}"`)}
-      ${d('git:donusum-foto','an-satir',`${ik('fa-camera')}<span class="yazi"><b>Fotoğraflı dönüşüm</b><small>Bugünkü hâlini ekle, hedef hâlini gör</small></span>${fa('fa-chevron-right')}`)}</section>
     <section>${bas('Programın','git:programlarim','Programlarım')}
       ${fk('git:programlarim',R.plaka,PROGRAM,'2. hafta · 7 / 48 antrenman bitti','width:100%;height:168px')}</section>
     <section>${bas('Arkadaşların bugün','git:arkadaslar','Tümü')}
@@ -86,12 +84,15 @@ DF.olay('don',e=>{const z=e.querySelector('.aa-ust.df-logo [data-e="git:bildirim
 
 /* Menü: onaylı kök (Gastro app_drawer kalıbı). Kökün satırları burada düğmeye çevrilir, oklu satırlar altını açar. */
 const ALT={
+  'Dönüşüm':[['Fotoğrafınla','donusum-foto'],['3B figürünle','donusum'],['İlerlemem','ilerlemem']],
   Hareket:[['Egzersizler','egzersizler'],['Anatomi','anatomi'],['Antrenman Oluşturucu','antrenman-olusturucu'],['Form Koçu','form-kocu'],['Hareket Rehberi','hareket-rehberi'],['Hareket Sözlüğü','sozluk'],['Rotalar','rotalar'],['Şehir Ligi','sehir-ligi']],
   Programlar:[['Bütün programlar','programlar'],['Programını Bul','programini-bul'],['Dönem Programları','donem-programlari'],['Fit Testleri','fit-testleri']],
-  'Hesabım':[['Profilim','profil'],['Dönüşümüm','donusum'],['Arkadaşlarım','arkadaslar'],['Gün Çizelgem','gun-cizelgesi'],['Antrenmanlarım','antrenmanlarim'],['Enerji Defterim','enerji-defterim'],['Rozetlerim','rozetlerim'],['Antrenörüm','antrenorum'],['Kaydettiklerim','kaydettiklerim'],['Paketlerim','paketlerim'],['Ödemelerim','odemelerim'],['Ayarlar','ayarlar'],['Çözüm Merkezi','destek']],
+  'Hesabım':[['Profilim','profil'],['Arkadaşlarım','arkadaslar'],['Gün Çizelgem','gun-cizelgesi'],['Antrenmanlarım','antrenmanlarim'],['Enerji Defterim','enerji-defterim'],['Rozetlerim','rozetlerim'],['Antrenörüm','antrenorum'],['Kaydettiklerim','kaydettiklerim'],['Paketlerim','paketlerim'],['Ödemelerim','odemelerim'],['Ayarlar','ayarlar'],['Çözüm Merkezi','destek']],
   Dil:[['Türkçe','ayarlar/dil'],['Dil ayarları','ayarlar/dil']]};
 const GIT={'Programlarım':'programlarim','Challengelarım':'challenge','İlerlemem':'ilerlemem','Enerji Defterim':'enerji-defterim','Challenge':'challenge','Etkinlikler':'etkinlikler','Antrenörler':'antrenorler','Spor Salonları':'salonlar','Rotalar':'rotalar','Dada Fit Pro':'pro','Görüş Bildir':'gorus','Giriş Yap':'giris','Üye Ol':'kayit','Hakkımızda':'hakkimizda','Künye':'kunye','İletişim':'iletisim','SSS':'sss','Yasal Metinler':'yasal'};
-const menuKur=e=>{const mis=e.tanim.id==='menu-misafir',yap=(x,ey,ad)=>{x.dataset.e=ey;x.setAttribute('role','button');x.tabIndex=0;if(ad)x.setAttribute('aria-label',ad);};
+const menuKur=e=>{const mis=e.tanim.id==='menu-misafir',ana=[...e.querySelectorAll('.ck-satir')].find(x=>x.textContent.trim()==='Ana Sayfa');
+  if(!mis&&ana)ana.insertAdjacentHTML('afterend',`<div class="ck-grup ck-satir"><span class="ic">${fa('fa-left-right')}</span>Dönüşüm<span class="ok">${fa('fa-chevron-down')}</span></div>`);
+  const yap=(x,ey,ad)=>{x.dataset.e=ey;x.setAttribute('role','button');x.tabIndex=0;if(ad)x.setAttribute('aria-label',ad);};
   e.querySelectorAll('.ck-satir,.ck-kisa div,.ck-yasal span,.ck-misafir .btn').forEach(x=>{const t=x.textContent.trim(),k=/^Dil/.test(t)?'Dil':t;
     if(k==='Ana Sayfa')yap(x,'kok:'+(mis?'bugun-misafir':'bugun'));
     else if(ALT[k]&&x.querySelector('.ok')){yap(x,'ac:'+k);x.setAttribute('aria-expanded','false');x.insertAdjacentHTML('afterend',`<div class="an-alt" hidden>${(k==='Dil'?ALT[k].slice(1):ALT[k]).map(y=>d('yerine:'+y[1],'',y[0])).join('')}</div>`);}
@@ -101,6 +102,6 @@ const menuKur=e=>{const mis=e.tanim.id==='menu-misafir',yap=(x,ey,ad)=>{x.datase
   e.querySelectorAll('.ck [role=button]').forEach(x=>x.addEventListener('keydown',o=>{if(o.key==='Enter'||o.key===' '){o.preventDefault();x.click();}}));};
 const MEY={ac:(e,b)=>{const a=b.nextElementSibling,on=a.hidden;e.querySelectorAll('.an-alt').forEach(x=>{x.hidden=true;x.previousElementSibling.setAttribute('aria-expanded','false');});a.hidden=!on;b.setAttribute('aria-expanded',on);if(on)a.scrollIntoView({block:'nearest'});}};
 const acik=k=>e=>e.querySelector(`[data-e="ac:${k}"]`).click();
-DF.ekran('menu',{ad:'Menü',grup:'Bugün',sira:4,tur:'tam',kok:'menu-uye',kur:menuKur,ey:MEY,haller:[{ad:'Menü, Hareket açık',sonra:acik('Hareket')},{ad:'Menü, Hesabım açık',sonra:acik('Hesabım')}]});
+DF.ekran('menu',{ad:'Menü',grup:'Bugün',sira:4,tur:'tam',kok:'menu-uye',kur:menuKur,ey:MEY,haller:[{ad:'Menü, Dönüşüm açık',sonra:acik('Dönüşüm')},{ad:'Menü, Hareket açık',sonra:acik('Hareket')},{ad:'Menü, Hesabım açık',sonra:acik('Hesabım')}]});
 DF.ekran('menu-misafir',{ad:'Menü, misafir',grup:'Bugün',sira:5,tur:'tam',kok:'menu-misafir',kur:menuKur,ey:MEY});
 })();

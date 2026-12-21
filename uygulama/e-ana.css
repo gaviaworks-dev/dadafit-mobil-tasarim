@@ -20,7 +20,7 @@
 :is(.e-bugun,.e-bugun-misafir) .bg-siradaki .noktalar button{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
 :is(.e-bugun,.e-bugun-misafir) .bg-siradaki .noktalar button+button{margin-left:-20px}
 :is(.e-bugun,.e-bugun-misafir) .bg-siradaki .noktalar .on i{width:24px;background:#26B4EE}
-.an-ic{padding:16px 16px 120px;background:#fff}
+.an-ic{padding:16px 20px 120px;background:#fff}
 .an-ic>section{margin-top:32px}.an-ic>section>.aa-bas{margin-top:0}
 .an-ara{display:flex!important;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 16px!important;border:1px solid #DDD9D2!important;border-radius:var(--r-buton);color:var(--slate)!important;font-size:15px}
 .an-ara i{color:var(--ink)}

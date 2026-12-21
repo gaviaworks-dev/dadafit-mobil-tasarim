@@ -26,7 +26,15 @@ const ikili=(...b)=>`<div class="aa-ikili">${b.join('')}</div>`;
 const seg=(e,l,on)=>`<div class="seg" role="tablist">${l.map(x=>d(`${e}:${x[0]}`,x[0]===on?'on':'',x[1],`role="tab" aria-selected="${x[0]===on}"`)).join('')}</div>`;
 const cipler=(e,l,on)=>`<div class="serit">${l.map(x=>d(`${e}:${x[0]}`,'cip '+(x[0]===on?'on':''),`${x[2]?fa(x[2])+' ':''}${x[1]}`,`aria-pressed="${x[0]===on}"`)).join('')}</div>`;
 /* Form: girdi({ad,etiket,tip,deger,ipucu,hata,not,ik,ek}) */
-const girdi=o=>`<label class="df-girdi ${o.hata?'hatali':''}"><span>${o.etiket}</span><span class="kutu">${o.ik?fa(o.ik):''}${o.tip==='metin'?`<textarea name="${o.ad}" rows="4" placeholder="${o.ipucu||''}" ${o.ek||''}>${o.deger||''}</textarea>`
+/* Onay cümlesi: [Metnin adı](yasal-metin anahtarı) yazılan yer cümle içinde altı çizili bağlantı olur (Gourmet kalıbı) */
+const onayYazi=y=>y.replace(/\[([^\]]+)\]\(([\w-]+)\)/g,(t,a,k)=>`<span class="df-metin" role="link" tabindex="0" data-e="git:yasal-metin/${k}">${a}</span>`), onayDuz=y=>y.replace(/\[([^\]]+)\]\([\w-]+\)/g,'$1');
+/* Telefon: Türkiye numarası, baştaki 0 ve 90 düşer (Gourmet ile aynı) */
+const telBic=v=>{v=(v||'').replace(/\D/g,'');if(v.length>10)v=v.replace(/^(0090|90)/,'');return v.replace(/^0+/,'').slice(0,10).replace(/^(\d{3})(\d{1,3})?(\d{1,2})?(\d{1,2})?$/,(t,a,b,c,e)=>[a,b,c,e].filter(Boolean).join(' '));};
+const telHata=v=>/^0?5\d{9}$/.test((v||'').replace(/\D/g,''))?'':'5 ile başlayan 10 haneli numaranı yaz.';
+const telKod=(e,v)=>{const k=e.querySelector('.df-ulke b');return !k||k.textContent==='+90'?telHata(v):/^\d{6,14}$/.test(v.replace(/\D/g,''))?'':'Numaranı ülke kodu olmadan yaz.';};
+/* Ülke kodu yalnız profil ve iletişimde var (kardeş uygulamalar gibi); üye olurken sorulmaz */
+const ULKE=[['🇹🇷','Türkiye','+90'],['🇩🇪','Almanya','+49'],['🇦🇿','Azerbaycan','+994'],['🇦🇹','Avusturya','+43'],['🇧🇪','Belçika','+32'],['🇫🇷','Fransa','+33'],['🇳🇱','Hollanda','+31'],['🇬🇧','İngiltere','+44'],['🇨🇾','Kıbrıs','+357'],['🇺🇸','ABD','+1']];
+const girdi=o=>o.tip==='tel'&&!o._t?girdi({...o,_t:1,ik:o.kod?'':'fa-phone',on:o.kod?`<button type="button" class="df-ulke" data-e="ulkeAc" aria-label="Ülke kodu, Türkiye +90"><span>${ULKE[0][0]}</span><b>+90</b>${fa('fa-chevron-down')}</button>`:'',deger:telBic(o.deger),ipucu:'5__ ___ __ __',ek:'data-tel inputmode="tel" autocomplete="tel-national"'}):`<label class="df-girdi ${o.hata?'hatali':''}"><span>${o.etiket}</span><span class="kutu">${o.on||''}${o.ik?fa(o.ik):''}${o.tip==='metin'?`<textarea name="${o.ad}" rows="4" placeholder="${o.ipucu||''}" ${o.ek||''}>${o.deger||''}</textarea>`
   :`<input name="${o.ad}" type="${o.tip||'text'}" value="${o.deger||''}" placeholder="${o.ipucu||''}" ${o.ek||''}>`}${o.tip==='password'?d('goz','goz',fa('fa-eye'),'aria-label="Şifreyi göster"'):''}</span>${o.hata?`<em role="alert">${fa('fa-circle-exclamation')} ${o.hata}</em>`:o.not?`<small>${o.not}</small>`:''}</label>`;
 const anahtar=(e,b,s,acik,sol)=>d(e,'aa-satir df-anahtar'+(acik?' on':''),`${sol||''}<span class="yazi"><b>${b}</b>${s?`<small>${s}</small>`:''}</span><i class="top"></i>`,`role="switch" aria-checked="${!!acik}"`);
 const secenek=(e,b,s,sec,sol,coklu)=>d(e,'aa-satir df-secenek'+(sec?' on':''),`${sol||''}<span class="yazi"><b>${b}</b>${s?`<small>${s}</small>`:''}</span><span class="aa-kutu ${coklu?'':'tek'}">${fa('fa-check')}</span>`,`aria-pressed="${!!sec}"`);
@@ -108,6 +116,8 @@ function tek(b){b.parentNode.querySelectorAll(':scope>button').forEach(x=>{x.cla
 
 /* ───────── Ortak eylemler: (e: ekran, b: düğme, a: "ad:" sonrası) ───────── */
 const EY={
+  ulkeAc:(e,b)=>{e._ub=b;const k=b.querySelector('b').textContent;pen(e,{bas:'Ülke kodu',ic:liste(ULKE.map((u,i)=>secenek('ulkeSec:'+i,`${u[0]} ${u[1]}`,u[2],u[2]===k)))});},
+  ulkeSec:(e,b,i)=>{const u=ULKE[i],k=e._ub;k.innerHTML=`<span>${u[0]}</span><b>${u[2]}</b>${fa('fa-chevron-down')}`;k.setAttribute('aria-label',`Ülke kodu, ${u[1]} ${u[2]}`);const g=k.parentNode.querySelector('input');g.placeholder=i==0?'5__ ___ __ __':'Numaran';g.value=i==0?telBic(g.value):g.value.replace(/\D/g,'');kapat(e);},
   git:(e,b,a)=>git(e,a), yerine:(e,b,a)=>git(e,a,{yerine:1}), kok:(e,b,a)=>git(e,a,{kok:1}), geri:e=>geri(e),
   sekme:(e,b,a)=>{const k=e.querySelector('.aa-kay,.kay');if(e.tanim.id===a&&k){k.scrollTo({top:0,behavior:'smooth'});return;}const orta=b.querySelector('.fab');git(e,a,orta?{}:{kok:1});},
   kapat:e=>kapat(e), tamam:e=>{const f=e._tamam;kapat(e);if(f)f();},
@@ -123,7 +133,8 @@ document.addEventListener('click',o=>{const e=o.target.closest('.df-ekran');if(!
   if(!b||!e.contains(b)){if(e.tanim.tikla)e.tanim.tikla(e,o.target,o);return;}
   const i=b.dataset.e.indexOf(':'),k=i<0?b.dataset.e:b.dataset.e.slice(0,i),a=i<0?undefined:b.dataset.e.slice(i+1),f=(e.tanim.ey||{})[k]||EY[k];
   if(f)f(e,b,a,o);else console.warn('Eylem yok: '+k+' ('+e.tanim.id+')');});
-document.addEventListener('keydown',o=>{if(o.key!=='Escape')return;const p=document.querySelector('.df-ekran .aa-perde');if(p)kapat(p.closest('.df-ekran'));});
+document.addEventListener('keydown',o=>{if(o.key==='Enter'&&o.target.matches('.df-metin')){o.preventDefault();o.target.click();return;}if(o.key!=='Escape')return;const p=document.querySelector('.df-ekran .aa-perde');if(p)kapat(p.closest('.df-ekran'));});
+document.addEventListener('input',o=>{const i=o.target;if(i.matches('[data-tel]')){const uk=i.parentNode.querySelector('.df-ulke b');if(uk&&uk.textContent!=='+90'){i.value=i.value.replace(/[^\d ]/g,'').slice(0,16);return;}const n=i.value.slice(0,i.selectionStart).replace(/\D/g,'').length,son=i.selectionStart===i.value.length,y=telBic(i.value);if(y===i.value)return;i.value=y;if(!son&&document.activeElement===i){let k=0,r=n;while(k<y.length&&r>0)if(/\d/.test(y[k++]))r--;i.setSelectionRange(k,k);}}},true);
 document.addEventListener('submit',o=>{if(o.target.closest('.df-ekran'))o.preventDefault();});
 
 /* ───────── Telefon ve uygulama ───────── */
@@ -134,7 +145,7 @@ function baslat(kutu){document.documentElement.classList.toggle('az-hareket',!!a
 
 window.DF=Object.assign({},X,{fa,bg,vars,d,bas,satir,liste,ik,kf,av,cubuk,ac,yz,fk,yat,cift,uc,etiket,btn,ikili,seg,cipler,girdi,anahtar,secenek,bilgi,hero,heroYz,harita,altnav,
   /* '5 Kasım' → o günün özeti; bugünse son biten antrenman */
-  ozetRota:t=>!t||t==='6 Kasım'?'antrenman-ozeti':'antrenman-ozeti/'+t.toLowerCase().replace(/ı/g,'i').replace(/\s+/g,'-'),figur,al,koy,ekran,ekranlar:E,hal:(ad,f)=>HAL[ad]=f,haller:HAL,olay,yay,kur,git,geri,kapat,pen,sor,bildir,tek,EY,antSaat,okunmamis,telefon,baslat,kokIc,ust1,hareket,SEKME,
+  ozetRota:t=>!t||t==='6 Kasım'?'antrenman-ozeti':'antrenman-ozeti/'+t.toLowerCase().replace(/ı/g,'i').replace(/\s+/g,'-'),figur,telKod,telHata,telBic,onayYazi,onayDuz,al,koy,ekran,ekranlar:E,hal:(ad,f)=>HAL[ad]=f,haller:HAL,olay,yay,kur,git,geri,kapat,pen,sor,bildir,tek,EY,antSaat,okunmamis,telefon,baslat,kokIc,ust1,hareket,SEKME,
   q:(e,s)=>e.querySelector(s),hs:id=>X.V().hareketler[id],sade:s=>(s||'').replace(/\s*\([^)]*\)/g,''),
   model:()=>al('model','erkek'),modelSec:m=>{koy('model',m);yay('model',m);},orta:new URLSearchParams(location.search).get('orta')||'kas'});
 })();

@@ -433,7 +433,7 @@ const bilDur=()=>al('bildirim',{ok:[],sil:[]}), bilL=()=>{const s=bilDur();retur
 DF.okunmamisSay=()=>bilL().filter(x=>!x.ok).length;
 const bilBos=`<div class="il-yok tam">${ik('fa-bell')}<b>Şimdilik sessiz</b><small>Yeni bir hatırlatma geldiğinde burada görünür.</small>${btn('git:ayarlar/bildirim','Bildirim ayarları','','fa-gear')}</div>`;
 const bilIc=e=>{const h=e._bos?[]:bilL();if(!h.length)return bilBos;const n=h.filter(x=>!x.ok).length,l=h.filter(x=>e._bf==='hepsi'||x.t===e._bf);
-  return `<div class="il-bust"><b>${n?n+' yeni':'Hepsini okudun'}</b>${n?d('hepsioku','',fa('fa-check')+' Tümünü okundu say'):''}</div>${cipler('bf',[['hepsi',`Tümü ${h.length}`],...Object.entries(BTUR).filter(([k])=>h.some(x=>x.t===k)).map(([k,v])=>[k,v[0],v[1]])],e._bf)}
+  return `<div class="il-bust"><b>${n?n+' okunmamış':'Hepsini okudun'}</b>${n?d('hepsioku','',fa('fa-check')+' Tümünü okundu'):''}</div><p class="df-p il-bacik">Antrenman, program, su, arkadaş ve antrenör bildirimlerin <b>tek akışta</b>.</p>${cipler('bf',[['hepsi',`Tümü ${h.length}`],...Object.entries(BTUR).filter(([k])=>h.some(x=>x.t===k)).map(([k,v])=>[k,v[0],v[1]])],e._bf)}
     ${['Bugün','Dün','Önceki'].map((ad,g)=>{const m=l.filter(x=>x.g===g);return m.length?bas(ad)+liste(m.map(x=>`<div class="aa-satir il-bil ${x.ok?'':'yeni'}">${d('bilac:'+x.id,'ac',`${ik(BTUR[x.t][1])}<span class="yazi"><b>${x.b}</b><small>${x.m}</small><small class="z">${x.ok?'':'<i>Yeni</i>'}${x.z}</small></span>`)}${d('bilsec:'+x.id,'il-kare sade',fa('fa-ellipsis'),`aria-label="${x.b}, seçenekler"`)}</div>`)):'';}).join('')}`;};
 const bilCiz=e=>{q(e,'[data-bi]').innerHTML=bilIc(e);};
 const bilOku=ids=>{const s=bilDur();ids.forEach(i=>{if(!s.ok.includes(i))s.ok.push(i);});koy('bildirim',s);};

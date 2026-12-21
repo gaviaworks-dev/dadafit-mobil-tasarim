@@ -62,7 +62,7 @@
 
 /* İlerlemem */
 .e-ilerlemem .ms-yz{bottom:142px}
-.il-tas{position:absolute;left:16px;right:16px;bottom:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.il-tas{position:absolute;left:20px;right:20px;bottom:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .il-tas button{padding:12px 6px;border-radius:var(--r-kart);background:rgba(17,24,30,.55)!important;backdrop-filter:blur(10px);text-align:center;border:2px solid transparent!important;color:#fff!important}
 .il-tas button.on{border-color:#26B4EE!important}
 .il-tas small{display:block;font-size:14px}.il-tas b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;margin-top:3px;white-space:nowrap}
@@ -159,7 +159,7 @@
 .il-kad .py{display:grid;grid-template-columns:1fr auto;gap:7px 10px;font-size:14.5px}.il-kad .py .aa-cubuk{grid-column:1/-1}
 .il-yakin{display:flex!important;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px!important;border-radius:var(--r-kart);background:var(--bg)!important}.il-yakin .yazi{flex:1}.il-yakin small{display:block;font-size:13.5px;color:var(--slate)}.il-yakin .yazi b{display:block;font-size:16px;margin:1px 0 8px}.il-yakin .kal{font-size:14px;white-space:nowrap}
 .il-sonuk .aa-ik{background:#F1EEE9;color:#77716A}.il-sonuk>i{color:#77716A;margin-right:10px}
-.il-rh{position:absolute;left:16px;right:16px;bottom:50px;text-align:center}.aa .il-rh h2{font-size:29px;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-top:16px}.aa .il-rh p{font-size:16px;margin-top:6px}
+.il-rh{position:absolute;left:20px;right:20px;bottom:50px;text-align:center}.aa .il-rh h2{font-size:29px;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-top:16px}.aa .il-rh p{font-size:16px;margin-top:6px}
 .e-rozet .il-pb{margin-bottom:12px}
 .il-pay-kart{position:relative;height:330px;border-radius:var(--r-kart);overflow:hidden;background-size:cover;background-position:center;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;margin-bottom:8px}.il-pay-kart::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(17,14,10,.58)}.il-pay-kart>b{font-size:23px;font-weight:800;letter-spacing:-.03em;margin-top:14px}.il-pay-kart small{font-size:15px;margin-top:4px}
 
@@ -178,5 +178,5 @@
 .il-bil b{font-weight:500}.il-bil.yeni b{font-weight:800}.il-bil:not(.yeni) .aa-ik{background:#F1EEE9;color:var(--slate)}
 .il-bil .z{display:flex;align-items:center;gap:8px;margin-top:6px}.il-bil .z i{font-style:normal;font-weight:800;font-size:12.5px;padding:3px 7px;border-radius:var(--r-etiket);background:var(--m-tint);color:var(--m-derin)}
 @media (max-width:340px){.e-ogun-ekle .aa-kf{width:44px;height:44px}.e-enerji-egrisi .ee-hero h2{font-size:18px}}
-@media (max-width:340px){.an-gunler.il-gun{margin:0 -16px 12px;border-radius:0}}
+@media (max-width:340px){.an-gunler.il-gun{margin:0 -20px 12px;border-radius:0}}
 .il-kl button.on b{color:var(--m-koyu)}
