@@ -83,7 +83,7 @@ function kur(tel,rota,o){o=o||{};let {id,p,hal}=coz(rota),t=E[id];if(!t){p=id;t=
   const nav=t.nav===undefined?t.tur==='sekme':t.nav;
   e.innerHTML=`<div class="durum ${koyuDurum?'acik':''}">17:10<span class="sag">${fa('fa-signal')}${fa('fa-wifi')}${fa('fa-battery-full')}</span></div>${c.ham||`<div class="aa-kay">${c.ic||''}</div>`}${ust||''}${c.ek||''}${c.alt?`<div class="df-altcubuk">${c.alt}</div>`:''}${nav?altnav(t.sekme||t.id,o.orta):''}<div class="ev ${c.ev?'acik':''}"></div>`;
   const kay=e.querySelector('.aa-kay,.kay'),ub=e.querySelector('.aa-ust.df-saydam,.aa-ust.df-logo:not(.acik)');
-  if(kay)kay.addEventListener('scroll',()=>{e.classList.toggle('kaydi',kay.scrollTop>188);if(ub){const h=e.querySelector('.aa-hero'),y=h?Math.max(40,h.offsetHeight-110):60;ub.classList.toggle('kaydi',kay.scrollTop>y);e.querySelector('.durum').classList.toggle('acik',ub.matches('.df-logo')?kay.scrollTop<=y:true);}},{passive:true});
+  if(kay)kay.addEventListener('scroll',()=>{e.classList.toggle('kaydi',kay.scrollTop>188);if(ub){const h=e.querySelector('.aa-hero'),y=h?cubukEsik(h,ub,kay):60;ub.classList.toggle('kaydi',kay.scrollTop>y);e.querySelector('.durum').classList.toggle('acik',ub.matches('.df-logo')?kay.scrollTop<=y:true);}},{passive:true});
   e.querySelectorAll('img').forEach(x=>x.loading='lazy');
   (tel.querySelector('.df-yigin')||tel).appendChild(e);if(!tamHal&&t.kur)t.kur(e,p);yay('ciz',e,hal);return e;}
 const ust1=tel=>[...tel.querySelectorAll('.df-ekran:not(.gidiyor)')].pop();
@@ -91,6 +91,9 @@ const hareket=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches&&!al('a
 /* Üye değilken kişisel ekranlar giriş davetiyle, Bugün, Profil ve Menü misafir hâliyle açılır (yalnız uygulamada; galeri etkilenmez) */
 const MIS={bugun:'bugun-misafir',profil:'profil-misafir',menu:'menu-misafir'}, UYELIK=new Set('ilerlemem programlarim haftam gun-cizelgesi kendi-panon bildirimler enerji-defterim ogun-ekle aktivite-ekle olcum-ekle check-in hazirlik enerji-egrisi rozetlerim siralama arkadaslar arkadas-ekle arkadas-istekleri birlikte donusum donusum-foto antrenmanlarim antrenorum kaydettiklerim paketlerim odemelerim'.split(' '));
 const uyeMi=(tel,rota)=>{if(!tel.hasAttribute('data-ana')||!al('misafir',0)||rota.includes('?'))return rota;const id=rota.split('/')[0];return MIS[id]&&E[MIS[id]]?MIS[id]:UYELIK.has(id)&&HAL.giris?rota+'?hal=giris':rota;};
+/* Saydam üst çubuk, kapaktaki yazı altına girmeden önce renklenir */
+const cubukEsik=(h,ub,kay)=>{const t=h.getBoundingClientRect(),alt=ub.getBoundingClientRect(),z=(alt.width/ub.offsetWidth)||1;let y=h.offsetHeight-110;
+  [...h.querySelectorAll('*')].forEach(x=>{if(x.closest('.foto,.kaplama,svg'))return;const yazi=[...x.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());if(!yazi)return;const r=x.getBoundingClientRect();if(r.height)y=Math.min(y,(r.top-alt.bottom)/z+kay.scrollTop);});return Math.max(6,y);};
 function git(kaynak,rota,o){o=o||{};const tel=kaynak.tel||kaynak.closest('.tel')||kaynak,esk=ust1(tel);rota=uyeMi(tel,rota);kapat(esk||tel);
   if(o.kok){tel.querySelectorAll('.df-ekran').forEach(x=>x.remove());}
   const e=kur(tel,rota,{orta:tel.dataset.orta});

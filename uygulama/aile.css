@@ -70,3 +70,26 @@
 .df-ekran :is(.serit,.hs-sar,.il-sar,.kf-sar,.pr-sar)::-webkit-scrollbar{display:none}
 .df-ekran :is(.eg-sar,.st-rpe,.hs-sar,.il-sar,.kf-sar,.pr-sar)>*{flex:0 0 auto}
 .df-ekran .kas-cip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.df-ekran .kas-cip::-webkit-scrollbar{display:none}.df-ekran .kas-cip>*{flex:0 0 auto}
+
+/* Fotoğraf üstü yazı: her görselde okunur (en az 4,5:1). Küçük kartta alt yarı koyu, kapakta yazının olduğu yer koyu */
+.df-ekran .aa-fk::before{background:linear-gradient(180deg,rgba(17,14,10,.12) 0,rgba(17,14,10,.34) 34%,rgba(17,14,10,.8) 60%,rgba(17,14,10,.95) 100%)}
+.df-ekran .aa-fk>.yz{text-shadow:0 1px 3px rgba(17,14,10,.55)}
+/* Koyu kapağın üstündeki kart zeminden ayrılsın */
+.df-ekran .aa-hero .aa-fk::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.df-ekran .aa-foto-kart::before{background:linear-gradient(180deg,rgba(17,14,10,.58),rgba(17,14,10,.7) 45%,rgba(17,14,10,.92))}
+.df-ekran.tur-foto .aa-hero>.kaplama{background:linear-gradient(180deg,rgba(17,14,10,.74) 0,rgba(17,14,10,.4) 90px,rgba(17,14,10,.36) 34%,rgba(17,14,10,.74) 58%,rgba(17,14,10,.93) 92%)}
+.df-ekran:is(.e-bugun,.e-bugun-misafir) .an-hero>.kaplama{background:radial-gradient(circle 150px at 50% 205px,rgba(17,14,10,.5),rgba(17,14,10,.4) 55%,transparent),linear-gradient(180deg,rgba(17,14,10,.64),rgba(17,14,10,.4) 42%,rgba(17,14,10,.84) 88%)}
+.df-ekran .aa-hero.ee-hero>.kaplama{background:linear-gradient(180deg,rgba(8,24,38,.74),rgba(8,24,38,.66) 45%,rgba(8,24,38,.78))}
+.df-ekran .ls-hero .kaplama,.df-ekran .tr-hero .kaplama{background:linear-gradient(180deg,rgba(17,14,10,.62),rgba(17,14,10,.4) 34%,rgba(17,14,10,.78) 62%,rgba(17,14,10,.92))}
+.df-ekran .hs-tanit::before{background:linear-gradient(180deg,rgba(0,28,42,.5),rgba(0,28,42,.8) 45%,rgba(0,28,42,.94))}
+.df-ekran .ev-video:not(.yok)::before{background:linear-gradient(180deg,rgba(17,14,10,.14) 30%,rgba(17,14,10,.88))}
+.df-ekran .mp-k.gen .golge{background:linear-gradient(180deg,rgba(17,14,10,.68),rgba(17,14,10,.42) 34%,rgba(17,14,10,.9))}
+.df-ekran .aa-hero:has(>.hs-mbas)>.kaplama{background:linear-gradient(180deg,rgba(17,14,10,.6),rgba(17,14,10,.58) 40%,rgba(17,14,10,.9) 90%)}
+.df-ekran .hs-tele:not(.koyu) .ekr::before{background:linear-gradient(180deg,rgba(17,14,10,.5),rgba(17,14,10,.56))}
+.df-ekran .paylas-video .sk{text-shadow:0 1px 4px rgba(17,14,10,.8)}
+.df-ekran .an-hero :is(b,span,small,h2){text-shadow:0 1px 8px rgba(17,14,10,.45)}
+.e-enerji-egrisi .ee-hero .ee-ort{background:linear-gradient(180deg,rgba(5,30,46,.74),rgba(5,30,46,.6) 45%,rgba(5,30,46,.82))}
+.df-ekran .paylas-video>div::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(17,14,10,.85))}.df-ekran .paylas-video .sk{z-index:1}
+/* Anatomi: açıklamanın altından başlayıp kart şeridinin arkasında koyulaşan zemin */
+.e-anatomi .vh-hero>.vh-renk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:212px;background:linear-gradient(180deg,rgba(3,16,25,0) 0,rgba(3,16,25,.66) 34px,rgba(3,16,25,.88) 96px,rgba(3,16,25,.96) 100%)}
+.df-ekran.e-anatomi .aa-hero .aa-fk::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
