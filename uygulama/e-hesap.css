@@ -386,3 +386,19 @@
 .hs-onay{align-items:center;gap:4px}.hs-onay+.hs-onay{border-top:0}.hs-onay .sec{flex:0 0 44px;min-height:52px;margin-left:-10px;padding:0;justify-content:center;gap:0}.hs-onay>p{flex:1;margin:0!important;padding:10px 0;font-size:15.5px;line-height:1.5;color:var(--ink);cursor:pointer}.hs-onay.hatali>p{color:#A3142F}
 .df-metin{color:var(--m-derin);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:11px 0}
 .df-ekran .hs-yon .bag i{margin-right:6px}
+
+/* Giriş ve kayıt: Gastro uygulamasının düzeni (sekme, Apple tam genişlik, düğme formun içinde) */
+:is(.e-giris,.e-kayit) .aa-hero+.aa-ic{padding-top:20px;padding-bottom:40px}
+.hs-gbas .hs-glogo{height:29px;width:112px;margin-bottom:12px;filter:drop-shadow(0 1px 6px rgba(0,0,0,.4))}
+.hs-gsekme{margin-bottom:20px}
+:is(.e-giris,.e-kayit) .hs-sosyal{grid-template-columns:1fr 1fr;gap:12px}
+.hs-sosyal .btn{min-height:52px;font-size:16px;gap:8px}
+.df-ekran .hs-sosyal .hs-apple{grid-column:1/-1;background:var(--ink);border-color:var(--ink);color:#fff}
+.hs-zor{font-style:normal;color:#C41E3F}
+:is(.e-giris,.e-kayit) .btn.tam[data-gonder]{margin-top:16px}
+:is(.e-giris,.e-kayit) [data-uyari]:not(:empty){margin-bottom:16px}
+.hs-avantaj{margin-top:28px;padding:20px;border-radius:var(--r-kart);background:var(--bg)}
+.hs-avantaj small{font-size:13px;font-weight:700;color:var(--m-derin)}.hs-avantaj h3{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:4px 0 6px}
+.hs-avantaj p{font-size:15px;line-height:1.5;margin:0!important;color:var(--slate)}
+.hs-avantaj ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}.hs-avantaj li{display:flex;gap:10px;font-size:15px;line-height:1.4}.hs-avantaj li i{color:var(--m-derin);margin-top:3px}
+.e-kayit .aa-hero .kaplama{background:linear-gradient(180deg,rgba(20,18,12,.3),rgba(20,18,12,.62) 40%,rgba(20,18,12,.86))}
