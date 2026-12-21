@@ -517,6 +517,8 @@ function vhSec(e,k){if(!KAD[k]||!V().kaslar[k])return;e._kas=k;const yon=V().kas
   e.querySelectorAll('[data-vs] .secili').forEach(x=>x.classList.remove('secili'));e.querySelectorAll(`[data-vs] [data-kas="${k}"]`).forEach(x=>x.classList.add('secili'));q(e,'[data-vp]').innerHTML=vhBilgi(k);const c=q(e,'[data-vc]');c.innerHTML=vhHar(e,k);c.scrollLeft=0;q(e,'[data-vkas]').innerHTML=anKas(k);secIsar(e,'vsec',k);}
 function vhYon(e,y){e._yon=y;e.querySelectorAll('[data-yon]').forEach(x=>x.hidden=x.dataset.yon!==y);e.querySelectorAll('[data-e^="vyon:"]').forEach(x=>{const o=x.dataset.e==='vyon:'+y;x.classList.toggle('on',o);x.setAttribute('aria-selected',o);});}
 const vhSahne=(k,yon)=>['on','arka'].map(y=>`<div data-yon="${y}" ${y===yon?'':'hidden'}>${harita(y,yogKas(),k)}</div>`).join('');
+/* Anatomi alternatifleri (e-anatomi-alt.js) aynı veriyi kullanır */
+DF.anatomi={KAD,V,yogKas,kasHareket,foto,kisa,kasHal,H,anKas,LEJ,ng:()=>NG,ngh:()=>NGH};
 DF.ekran('anatomi',{ad:'Anatomi',grup:GR,sira:3,tur:'foto',s:'vh',iskelet:'detay',
   ciz(p,e){const k=KAD[p]&&V().kaslar[p]?p:'gogus',y=(V().kaslar[k]||{}).gorunum||'on',m=DF.model();e._sec=[];e._kas=k;e._yon=y;
     return `<div class="aa-hero vh-hero"><div class="foto" style="${bg(R.salonSb)}"></div><div class="vh-renk"></div>${d('vara','vh-soru',fa('fa-magnifying-glass')+'Bugün ne çalışıyorsun?')}

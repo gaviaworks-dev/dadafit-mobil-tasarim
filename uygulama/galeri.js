@@ -1,6 +1,6 @@
 /* Bütün ekranlar: DF.ekran() ile eklenen her ekran ve hâli, grup grup. Telefon görünür olunca çizilir. */
 (function(){
-const SIRA=['Açılış','Bugün','Egzersiz','Program','Dönüşüm ve ilerleme','Arkadaşlar','Keşfet','Hesap','Durum ekranları'];
+const SIRA=['Açılış','Bugün','Egzersiz','Anatomi alternatifleri','Program','Dönüşüm ve ilerleme','Arkadaşlar','Keşfet','Hesap','Durum ekranları'];
 const L=Object.values(DF.ekranlar).filter(t=>t.galeri!==false),g=[...new Set([...SIRA,...L.map(t=>t.grup)])].filter(x=>L.some(t=>t.grup===x));
 const kare=t=>[{rota:t.id+(t.ornek?'/'+t.ornek:''),ad:t.ad},...(t.haller||[]).map(h=>({rota:t.id+(h.p!==undefined?'/'+encodeURIComponent(h.p):'')+(h.hal?'?hal='+h.hal:''),ad:h.ad,orta:h.orta,sonra:h.sonra}))];
 const el=document.getElementById('galeri'),H={};let say=0;
