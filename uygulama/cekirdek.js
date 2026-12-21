@@ -132,6 +132,9 @@ const EY={
 document.addEventListener('click',o=>{const e=o.target.closest('.df-ekran');if(!e)return;const b=o.target.closest('[data-e]');
   if(!b||!e.contains(b)){if(e.tanim.tikla)e.tanim.tikla(e,o.target,o);return;}
   const i=b.dataset.e.indexOf(':'),k=i<0?b.dataset.e:b.dataset.e.slice(0,i),a=i<0?undefined:b.dataset.e.slice(i+1),f=(e.tanim.ey||{})[k]||EY[k];
+  /* Etiket satırı yeniden çizilince kaydığı yerde kalsın; dokunulan etiket yarım görünüyorsa içeri gelsin */
+  const SAT='.serit,.hs-sar,.il-sar,.kf-sar,.pr-sar',es=b.closest(SAT),kx=es?es.scrollLeft:0,ka=b.dataset.e;
+  if(es)setTimeout(()=>{if(!e.isConnected)return;const y=b.isConnected?b:[...e.querySelectorAll('[data-e]')].find(z=>z.dataset.e===ka&&z.closest(SAT));const s=y&&y.closest(SAT);if(!s)return;if(!b.isConnected)s.scrollLeft=kx;const k=y.getBoundingClientRect(),w=s.getBoundingClientRect(),n=k.left<w.left+20?k.left-w.left-20:k.right>w.right-20?k.right-w.right+20:0;if(n)s.scrollBy({left:n,behavior:hareket()?'smooth':'auto'});});
   if(f)f(e,b,a,o);else console.warn('Eylem yok: '+k+' ('+e.tanim.id+')');});
 document.addEventListener('keydown',o=>{if(o.key==='Enter'&&o.target.matches('.df-metin')){o.preventDefault();o.target.click();return;}if(o.key!=='Escape')return;const p=document.querySelector('.df-ekran .aa-perde');if(p)kapat(p.closest('.df-ekran'));});
 document.addEventListener('input',o=>{const i=o.target;if(i.matches('[data-tel]')){const uk=i.parentNode.querySelector('.df-ulke b');if(uk&&uk.textContent!=='+90'){i.value=i.value.replace(/[^\d ]/g,'').slice(0,16);return;}const n=i.value.slice(0,i.selectionStart).replace(/\D/g,'').length,son=i.selectionStart===i.value.length,y=telBic(i.value);if(y===i.value)return;i.value=y;if(!son&&document.activeElement===i){let k=0,r=n;while(k<y.length&&r>0)if(/\d/.test(y[k++]))r--;i.setSelectionRange(k,k);}}},true);

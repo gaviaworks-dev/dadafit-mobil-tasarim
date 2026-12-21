@@ -159,6 +159,8 @@ const defterIc=()=>{const x=gunAl(gunNo),g=GUN[gunNo],k=top(x.ogun,'kcal'),h=top
     ${bas('Su')}${suSatir()}
     ${bas('Aktivite','git:aktivite-ekle','Aktivite ekle')}${liste([...x.akt.map((y,i)=>satir('akt:'+i,kf(y.r||R.yuruyus),y.ad,`${y.saat} · ${y.dk} dk${giz?'':` · yaklaşık ${tr(y.kcal,0)} kcal`}`)),satir('git:bagli-uygulamalar',ik('fa-shoe-prints'),`${tr(x.adim,0)} adım`,'Telefonundan geldi')])}
     <div class="il-not">${anahtar('gizle','Kalori sayılarını gizle','Çubuklar kalır, sayılar gizlenir',giz)}</div><p class="aa-alt">Kalori değerleri yaklaşıktır. Kişisel beslenme planı için diyetisyenine danış.</p>`;};
+/* Pazartesiden bugüne özet; dengede gün: alınan kalori hedefin yüzde 25 yakınında */
+DF.enerjiHafta=()=>{const l=[0,1,2,3,4].map(i=>{const x=gunAl(i);return [top(x.ogun,'kcal'),top(x.akt,'kcal')];}).filter(x=>x[0]),o=k=>Math.round(l.reduce((a,x)=>a+x[k],0)/(l.length||1)/10)*10;return {n:l.length,denge:l.filter(x=>Math.abs(x[0]-KCAL)<=KCAL*.25).length,yenen:o(0),yakilan:o(1)};};
 const defSerit=()=>`<div class="an-gunler il-gun">${GUN.map((g,i)=>d('defgun:'+i,(i===gunNo?'bugun ':'')+(i>4?'ileri':''),`<small>${g.g}</small><span>${g.n}</span>`,`aria-label="${g.t}${i>4?', henüz gelmedi':''}" aria-pressed="${i===gunNo}"`)).join('')}</div>`;
 DF.ekran('enerji-defterim',{ad:'Enerji defterim',grup:G,sira:22,tur:'alt',iskelet:'detay',
   bos:{ik:'fa-utensils',bas:'Bugün defterin boş',metin:'İlk öğününü ya da aktiviteni ekle.',dugme:['Öğün ekle','ogun-ekle']},
@@ -426,7 +428,7 @@ DF.ekran('arama',{ad:'Ara',grup:'Bugün',sira:6,tur:'alt',iskelet:'liste',
 
 /* ═════════ Bildirimler ═════════ */
 const BTUR={antrenman:['Antrenman','fa-dumbbell'],arkadas:['Arkadaşlar','fa-user-group'],antrenor:['Antrenör','fa-user'],saglik:['Su ve ölçüm','fa-glass-water'],rozet:['Rozet','fa-medal']};
-const BIL=[['b1','antrenman','19.30’da Üst Vücut Kuvvet var','32 dk, 6 hareket. Dambıl ve bant hazır olsun.','16.30','antrenman',0],['b2','arkadas','Ece seni antrenmana çağırdı','Bu akşam 19.30, Kuvvet Atölyesi.','15.40','birlikte',0],['b3','saglik','Su hedefine 3 bardak kaldı','Bugün 5 bardak içtin.','15.00','enerji-defterim',0],['b4','antrenman','Challenge’ın 12. günü','Bugünkü görevin 10 dakika yürüyüş.','09.00','challenge/30-gun',0,1],
+const BIL=[['b1','antrenman','19.30’da Üst Vücut Kuvvet var','32 dk, 6 hareket. Dambıl ve bant hazır olsun.','16.30','antrenman',0],['b2','arkadas','Ece seni antrenmana çağırdı','Bu akşam 19.30, Kuvvet Atölyesi.','15.40','birlikte',0],['b3','saglik','Su hedefine 3 bardak kaldı','Bugün 5 bardak içtin.','15.00','enerji-defterim',0],['b10','saglik','Mola zamanı: 3 dakikalık boyun ve omuz','Bir süredir oturuyorsun, biraz hareket et.','14.10','rehber/masa-basi',0,1],['b4','antrenman','Challenge’ın 12. günü','Bugünkü görevin 10 dakika yürüyüş.','09.00','challenge/30-gun',0,1],
   ['b6','antrenman','Kalça ve Arka Bacak tamam','30 dk, 5 hareket. Bütün setler bitti.','Dün 20.05','antrenman-ozeti/5-kasim',1,1],['b5','antrenor','Emre Yalçın randevunu onayladı','10 Kasım Salı 18.00, Kuvvet Atölyesi.','Dün 18.05','antrenorum',1,1],
   ['b7','rozet','Yeni rozet: 7 Gün Üst Üste Su','50 puan kazandın.','4 Kasım','rozet/su-seri-7',2,1],['b8','saglik','Haftalık kaydın açıldı','Kilonu, uykunu ve enerjini yaz.','2 Kasım','check-in',2,1],['b9','antrenman','Geçen haftanın özeti hazır','118 dakika, 4 antrenman.','2 Kasım','ilerlemem',2,1]];
 const bilDur=()=>al('bildirim',{ok:[],sil:[]}), bilL=()=>{const s=bilDur();return BIL.filter(x=>!s.sil.includes(x[0])).map(x=>({id:x[0],t:x[1],b:x[2],m:x[3],z:x[4],r:x[5],g:x[6],ok:!!x[7]||s.ok.includes(x[0])}));};
@@ -443,8 +445,9 @@ DF.ekran('bildirimler',{ad:'Bildirimler',grup:'Bugün',sira:7,tur:'alt',iskelet:
   ey:{bf:(e,b,t)=>{const x=b.parentNode.scrollLeft;e._bf=t;bilCiz(e);q(e,'.serit').scrollLeft=x;},
     hepsioku:e=>{const s=bilDur();bilOku(bilL().map(x=>x.id));bilCiz(e);bildir(e,'Hepsi okundu sayıldı.',()=>{koy('bildirim',s);bilCiz(e);},'tamam');},
     bilac:(e,b,i)=>{bilOku([i]);bilCiz(e);DF.git(e,bilL().find(x=>x.id===i).r);},
-    bilsec:(e,b,i)=>{const x=bilL().find(y=>y.id===i);pen(e,{bas:x.b,alt:x.z,ic:liste([x.ok?satir('bilyeni:'+i,ik('fa-envelope'),'Okunmadı say','',''):satir('biloku:'+i,ik('fa-check'),'Okundu say','',''),satir('bilsil:'+i,ik('fa-trash-can'),'Sil','',''),satir('git:ayarlar/bildirim',ik('fa-gear'),'Bildirim ayarları',BTUR[x.t][0]+' bildirimlerini buradan kapatabilirsin')])});},
+    bilsec:(e,b,i)=>{const x=bilL().find(y=>y.id===i);pen(e,{bas:x.b,alt:x.z,ic:liste([x.ok?satir('bilyeni:'+i,ik('fa-envelope'),'Okunmadı say','',''):satir('biloku:'+i,ik('fa-check'),'Okundu say','',''),...(i==='b10'?[satir('bilsonra',ik('fa-clock'),'1 saat sonra hatırlat','','')]:[]),satir('bilsil:'+i,ik('fa-trash-can'),'Sil','',''),satir('git:ayarlar/bildirim',ik('fa-gear'),'Bildirim ayarları',BTUR[x.t][0]+' bildirimlerini buradan kapatabilirsin')])});},
+    bilsonra:e=>{DF.kapat(e);bildir(e,'1 saat sonra yeniden hatırlatacağız.',null,'tamam');},
     biloku:(e,b,i)=>{bilOku([i]);DF.kapat(e);bilCiz(e);},bilyeni:(e,b,i)=>{const s=bilDur(),x=BIL.find(y=>y[0]===i);s.ok=s.ok.filter(y=>y!==i);x[7]=0;koy('bildirim',s);DF.kapat(e);bilCiz(e);},
     bilsil:(e,b,i)=>{const s=bilDur(),y=JSON.parse(JSON.stringify(s));y.sil.push(i);koy('bildirim',y);DF.kapat(e);if(e._bf!=='hepsi'&&!bilL().some(x=>x.t===e._bf))e._bf='hepsi';bilCiz(e);bildir(e,'Bildirim silindi.',()=>{koy('bildirim',s);bilCiz(e);});}},
-  haller:[{ad:'Bildirimler, boş',sonra:e=>{e._bos=1;bilCiz(e);}},{ad:'Bildirimler, seçenekler',sonra:e=>e.tanim.ey.bilsec(e,null,'b2')}]});
+  haller:[{ad:'Bildirimler, boş',sonra:e=>{e._bos=1;bilCiz(e);}},{ad:'Bildirimler, seçenekler',sonra:e=>e.tanim.ey.bilsec(e,null,'b2')},{ad:'Bildirimler, hareket molası',sonra:e=>e.tanim.ey.bilsec(e,null,'b10')}]});
 })();

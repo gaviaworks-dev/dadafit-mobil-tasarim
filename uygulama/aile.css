@@ -1,7 +1,7 @@
 /* Aile uyumu: ortak parçaların ölçüsü Dada Diyet ve Dada Gourmet uygulamalarından ölçüldü (21.12.2026).
    Üst çubuk 68 · kenar boşluğu 20 · yüzen alt düğme · sade ayar satırı · küçük anahtar (köşe kuralımız gereği köşeli). En son yüklenir. */
 .df-ekran .aa-ust{height:112px;padding:44px 16px 0 20px;gap:4px}
-.df-ekran .aa-ust>button{flex:0 0 44px}
+.df-ekran .aa-ust>button{flex:0 0 auto;min-width:44px}
 .df-ekran .aa-ust>[data-e=geri]{margin-left:0}
 .df-ekran .ms-ust b{font-size:16px;font-weight:700}
 .df-ekran .aa-ic{padding-left:20px;padding-right:20px}
@@ -64,3 +64,9 @@
 .df-ekran .dn-bas,.df-ekran .te-yz{left:20px}
 .df-ekran:not(.kaydi) .ust-dugmeler{top:56px;left:20px;right:20px}
 .df-ekran .hs-pkart{background:none}
+
+/* Etiketler hiçbir ekranda alt satıra inmez: tek satır, yana kayar */
+.df-ekran :is(.serit.eg-sar,.hs-sar,.il-sar,.kf-sar,.pr-sar){display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;margin-left:-20px;margin-right:-20px;padding:0 20px 2px;scroll-padding:0 20px}
+.df-ekran :is(.serit,.hs-sar,.il-sar,.kf-sar,.pr-sar)::-webkit-scrollbar{display:none}
+.df-ekran :is(.eg-sar,.st-rpe,.hs-sar,.il-sar,.kf-sar,.pr-sar)>*{flex:0 0 auto}
+.df-ekran .kas-cip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.df-ekran .kas-cip::-webkit-scrollbar{display:none}.df-ekran .kas-cip>*{flex:0 0 auto}

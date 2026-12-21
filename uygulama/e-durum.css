@@ -105,7 +105,7 @@ button.dr-git{width:100%;min-height:68px;text-align:left}.dr-git>.fa-chevron-rig
 .dr-bant.yesil{background:#E3F4EA}.dr-bant.yesil>i{color:#00602B}
 .dr-bant.sari{background:#FFF1D2}.dr-bant.sari>i{color:#6B4700}
 .dr-bant.kirmizi{background:#FBE6EA}.dr-bant.kirmizi>i{color:#A3142F}
-.dr-deger .serit{flex-wrap:wrap}
+
 
 /* Hareketler */
 .dr-hrk>button{display:flex;flex-direction:column;align-items:stretch}
